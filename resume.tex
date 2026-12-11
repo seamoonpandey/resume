@@ -43,16 +43,16 @@
 
 \section*{Summary}
 
-AI and backend engineer working on machine learning pipelines, backend services, and full-stack applications. Built an AI-assisted security scanner with a DistilBERT classifier and NestJS backend, and currently build Web3 products at Lamida Inc.
+AI and backend engineer working on machine learning pipelines, backend services, and full-stack applications. Built an AI-assisted security scanner with a DistilBERT classifier and NestJS backend; now a subnet developer at Lamida Inc.
 
 \section*{Technical Skills}
 
 \begin{itemize}
-\item \textbf{Languages:} Python, TypeScript, JavaScript, Ruby, C/C++, Dart
-\item \textbf{AI / ML:} PyTorch, Transformers (DistilBERT), XGBoost, YOLOv8, ONNX/TorchScript, feature engineering, model evaluation
+\item \textbf{Languages:} Python, TypeScript, JavaScript, Rust, Ruby, Kotlin, Dart, C/C++
+\item \textbf{AI / ML:} PyTorch, Transformers (DistilBERT), XGBoost, YOLOv8, ONNX/TorchScript, LLM integration, Kokoro TTS
 \item \textbf{Backend:} Node.js, NestJS, FastAPI, Express.js, Flask, Ruby on Rails, REST, WebSocket/Socket.IO
-\item \textbf{Data \& Infra:} PostgreSQL, Redis, BullMQ, Docker, Docker Compose, microservices, async job queues
-\item \textbf{Frontend:} React, Next.js, Flutter
+\item \textbf{Data \& Infra:} PostgreSQL, MongoDB, Redis, BullMQ, Sidekiq, Docker, Docker Compose, microservices, async job queues
+\item \textbf{Frontend \& Mobile:} React, Next.js, Three.js (React Three Fiber), Flutter (GetX), Jetpack Compose
 \item \textbf{Security:} XSS detection, context-aware payload generation, fuzzing, WAF analysis, headless-browser verification (Playwright)
 \item \textbf{Practices:} system architecture, MVC, auth (JWT/API keys), e2e/unit testing, Git, Linux
 \end{itemize}
@@ -60,53 +60,57 @@ AI and backend engineer working on machine learning pipelines, backend services,
 \section*{Flagship Project}
 
 \project{RedSentinel: AI-Assisted XSS Vulnerability Scanner}{Final-year Capstone, Team of 3 \textbar\ \href{https://github.com/seamoonpandey/Xbow}{Code} \textbar\ \href{https://github.com/seamoonpandey/Xbow-report}{Report} \textbar\ \href{https://drive.google.com/file/d/1HZmdURP3l8JNoTyL40me_O1-8kat4Q9d/view?usp=sharing}{Demo}}
-\textit{Lead architect; owned the NestJS orchestration core and the end-to-end ML pipeline. Teammates built the fuzzer and obfuscation engines.}
+\textit{Lead architect: owned the NestJS core and the ML pipeline; teammates built the fuzzer and obfuscation engines.}
 \begin{itemize}
 \item Architected a polyglot microservice system: a \textbf{TypeScript/NestJS} core orchestrating three \textbf{Python/FastAPI} AI services over a \textbf{Redis/BullMQ} job queue, with \textbf{PostgreSQL} persistence and a real-time \textbf{Next.js} dashboard (Socket.IO).
 \item Fine-tuned a \textbf{DistilBERT} multi-task classifier to label an injection point's context and severity, replacing brittle signature matching, and reached near-perfect accuracy on an \textbf{8,869-sample} held-out split of a deterministic, well-structured label space.
 \item Built the full ML pipeline on a \textbf{59,122-entry} curated XSS dataset: data curation, custom tokenizer training, multi-task training with checkpointing, evaluation, and an inference API with ONNX/TorchScript export and confidence calibration.
-\item Co-developed an \textbf{XGBoost} payload ranker (35 engineered features) to prioritize payloads by predicted effectiveness, with a heuristic fallback when the trained artifact is unavailable.
-\item Designed the NestJS core: scan lifecycle, crawler, BullMQ queue processor, audit logging, JWT/API-key auth, WebSocket streaming, and HTML/JSON/PDF report generation, backed by unit and e2e test suites.
+\item Co-developed an \textbf{XGBoost} payload ranker (35 features) that ranks payloads by likely success, with a heuristic fallback.
 \end{itemize}
 
 \section*{Selected Projects}
 
-\project{AI Artifact Recognition Platform}{PEC Hackathon \textbar\ \textbf{YOLOv8}, Flask, React}
+\project{Shopify Support Agent}{Oct 2026 -- Present \textbar\ \textbf{Rust}, FastAPI, PostgreSQL, LLMs, Discord}
 \begin{itemize}
-\item Built a Flask backend and React dashboard for real-time, YOLOv8-based object recognition with asynchronous inference and structured monitoring endpoints.
+\item Answers a store's support email: an LLM classifies it, deterministic code finds the order in Shopify and Stripe, and the drafted reply is sent only after a human approves it in Discord. Read-only \textbf{Rust} core (Tokio, sqlx, Serenity).
 \end{itemize}
 
-\project{Community Connect}{OSM Hackathon \textbar\ Express.js, Flutter}
+\project{genaudi: PDF/EPUB to Audiobook SaaS}{Jul -- Aug 2026 \textbar\ FastAPI, Kokoro TTS, React, Flutter \textbar\ \href{https://github.com/seamoonpandey/genaudio_book}{Code}}
 \begin{itemize}
-\item Developed a full-stack event-coordination platform with REST APIs for real-time GPS-based attendance validation and event tracking.
+\item Detects chapters, offers a reader, and converts chapters to speech on a separate \textbf{Kokoro (ONNX)} worker over a crash-safe job queue; magic-link/Google auth, \textbf{Stripe} plans and transactional quotas.
 \end{itemize}
 
-\project{Garva Diary}{BMC InnovateX \textbar\ Ruby on Rails}
+\project{vibe.me: Offline-first Android Music Player}{Aug -- Sep 2026 \textbar\ \textbf{Kotlin}, Jetpack Compose, Media3 \textbar\ \href{https://github.com/seamoonpandey/vibe.me}{Code}}
 \begin{itemize}
-\item Engineered backend APIs on a Rails MVC architecture with structured validation workflows and mobile integration.
+\item Ad-free, account-free player with service-based gapless playback (lockscreen, Bluetooth, Android Auto), filename cleanup, fuzzy search and a frame-accurate seek bar, in a 4 MB APK.
+\end{itemize}
+
+\project{Wish: 3D Room in the Browser}{Jan -- Aug 2026 \textbar\ \textbf{Three.js}, React Three Fiber}
+\begin{itemize}
+\item Decoratable 3D room with an in-browser scene editor; GPU quality tiers, shared materials and an asset pipeline that cut models from 68 MB to 10 MB keep it smooth on decade-old laptops.
 \end{itemize}
 
 \section*{Experience}
 
-\project{Full-Stack Engineer, Lamida Inc.}{Full-time \textbar\ 23 Feb 2026 -- Present}
+\project{Subnet Developer, Lamida Inc.}{Full-time \textbar\ Dec 2026 -- Present}
+
+\project{Full-Stack Engineer, Lamida Inc.}{Full-time \textbar\ 23 Feb 2026 -- Nov 2026}
 \begin{itemize}
-\item Build full-stack \textbf{Node.js} applications for scalable \textbf{Web3} products, including a DAO for the \textbf{tUSDT} token.
-\item \textbf{Team Lead, Bitfolio} from September 2026.
+\item Built \textbf{Node.js} apps for \textbf{Web3} products, including a \textbf{tUSDT} DAO, across TypeScript, Python, NestJS, FastAPI, React and Next.js.
+\item \textbf{Project Lead, Bitfolio} from Sep 2026: planned the implementation, coordinated tasks and unblocked the team.
 \end{itemize}
 
-\project{Freelance Full-Stack Developer}{Contract, Remote}
+\project{Freelance Full-Stack Developer}{Part-time, Remote \textbar\ Aug 2022 -- Feb 2026}
 \begin{itemize}
-\item Delivered production full-stack platforms on an \textbf{Express.js + React} stack, handling authentication, REST APIs, and third-party integrations:
-\begin{itemize}
-\item \textbf{Jyotisam:} astrology consultation and booking platform (\href{https://jyotisam.com}{jyotisam.com}).
-\item \textbf{Mahadaan:} donation and charity platform with secure data handling (\href{https://mahadaan.com}{mahadaan.com}).
-\end{itemize}
+\item Delivered production platforms on \textbf{Express.js + React} (auth, REST APIs, third-party integrations): \textbf{Jyotisam}, astrology consultation and booking (\href{https://jyotisam.com}{jyotisam.com}), and \textbf{Mahadaan}, donations and charity (\href{https://mahadaan.com}{mahadaan.com}).
 \end{itemize}
 
-\project{Mentor, Call for Enthusiasts Program (i-CES)}{}
+\project{Software Engineer, Shatkon Technologies}{Project contracts, Remote \textbar\ Apr 2023 -- May 2025}
 \begin{itemize}
-\item Mentored students on building scalable applications with clean backend architecture and development practices.
+\item \textbf{JadiButi} (Apr 2023 -- Nov 2024): herbal-medicine e-commerce. Built the \textbf{Flutter (GetX)} app, \textbf{Next.js} web app and \textbf{Rails} API on PostgreSQL and Redis, with Nominatim.
+\item \textbf{Giftbahar} (Nov 2024 -- May 2025): gift-list app for sharing wish lists. Built the Flutter (GetX) app and the Rails API.
 \end{itemize}
+
 
 \section*{Education}
 
