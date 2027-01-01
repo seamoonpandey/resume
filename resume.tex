@@ -1,5 +1,5 @@
 \documentclass[a4paper,10pt]{article}
-\usepackage[a4paper,margin=0.55in]{geometry}
+\usepackage[a4paper,hmargin=0.5in,vmargin=0.35in]{geometry}
 \usepackage{enumitem}
 \usepackage{hyperref}
 \usepackage{titlesec}
@@ -11,7 +11,7 @@
 \usepackage[scaled=0.92]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 
-\setlength{\parskip}{1pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt plus 1pt}
 
 \definecolor{linkblue}{RGB}{0,102,204}
 \definecolor{rulegray}{RGB}{120,120,120}
@@ -22,11 +22,11 @@
 }
 
 \titleformat{\section}{\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{1pt}\color{rulegray}\hrule height 0.6pt]
-\titlespacing*{\section}{0pt}{4pt}{2pt}
+\titlespacing*{\section}{0pt}{3pt}{1pt}
 
 \pagestyle{empty}
 
-\setlist[itemize]{noitemsep, topsep=1pt, parsep=1pt, leftmargin=1.1em}
+\setlist[itemize]{noitemsep, topsep=0pt, parsep=0.5pt, leftmargin=1.1em}
 
 \newcommand{\project}[2]{\textbf{#1}\hfill{\color{rulegray}\small #2}\par\vspace{1pt}}
 
@@ -43,18 +43,19 @@
 
 \section*{Summary}
 
-AI and backend engineer working on machine learning pipelines, backend services, and full-stack applications. Built an AI-assisted security scanner with a DistilBERT classifier and NestJS backend; now a subnet developer at Lamida Inc.
+AI and backend engineer working on machine learning pipelines, backend services, full-stack applications and mobile games. Built an AI-assisted security scanner with a DistilBERT classifier and NestJS backend; now a subnet developer at Lamida Inc.
 
 \section*{Technical Skills}
 
 \begin{itemize}
-\item \textbf{Languages:} Python, TypeScript, JavaScript, Rust, Ruby, Kotlin, Dart, C/C++
+\item \textbf{Languages:} Python, TypeScript, JavaScript, Rust, C\#, Kotlin, Ruby, Dart, GDScript, C/C++
 \item \textbf{AI / ML:} PyTorch, Transformers (DistilBERT), XGBoost, YOLOv8, ONNX/TorchScript, LLM integration, Kokoro TTS
-\item \textbf{Backend:} Node.js, NestJS, FastAPI, Express.js, Flask, Ruby on Rails, REST, WebSocket/Socket.IO
-\item \textbf{Data \& Infra:} PostgreSQL, MongoDB, Redis, BullMQ, Sidekiq, Docker, Docker Compose, microservices, async job queues
-\item \textbf{Frontend \& Mobile:} React, Next.js, Three.js (React Three Fiber), Flutter (GetX), Jetpack Compose
-\item \textbf{Security:} XSS detection, context-aware payload generation, fuzzing, WAF analysis, headless-browser verification (Playwright)
-\item \textbf{Practices:} system architecture, MVC, auth (JWT/API keys), e2e/unit testing, Git, Linux
+\item \textbf{Backend:} Node.js, NestJS, FastAPI, Express.js, Flask, Axum, Hono, Ruby on Rails, REST, WebSocket/Socket.IO
+\item \textbf{Games:} Unity 6, Godot 4, LAN and dedicated-server multiplayer, client prediction, lag compensation, Google Play releases
+\item \textbf{Data \& Infra:} PostgreSQL, SQLite, MongoDB, Redis, BullMQ, Sidekiq, Docker, Cloudflare Workers/D1, GitHub Actions
+\item \textbf{Frontend \& Mobile:} React, Next.js, Astro, Three.js (React Three Fiber), Flutter (GetX), Jetpack Compose, Android (JNI/Rust)
+\item \textbf{Security:} XSS detection, payload generation, fuzzing, WAF analysis, Playwright
+\item \textbf{Practices:} system architecture, auth (JWT/API keys), e2e/unit testing, CI/CD, Git, Linux
 \end{itemize}
 
 \section*{Flagship Project}
@@ -64,30 +65,43 @@ AI and backend engineer working on machine learning pipelines, backend services,
 \begin{itemize}
 \item Architected a polyglot microservice system: a \textbf{TypeScript/NestJS} core orchestrating three \textbf{Python/FastAPI} AI services over a \textbf{Redis/BullMQ} job queue, with \textbf{PostgreSQL} persistence and a real-time \textbf{Next.js} dashboard (Socket.IO).
 \item Fine-tuned a \textbf{DistilBERT} multi-task classifier to label an injection point's context and severity, replacing brittle signature matching, and reached near-perfect accuracy on an \textbf{8,869-sample} held-out split of a deterministic, well-structured label space.
-\item Built the full ML pipeline on a \textbf{59,122-entry} curated XSS dataset: data curation, custom tokenizer training, multi-task training with checkpointing, evaluation, and an inference API with ONNX/TorchScript export and confidence calibration.
-\item Co-developed an \textbf{XGBoost} payload ranker (35 features) that ranks payloads by likely success, with a heuristic fallback.
+\item Built the full ML pipeline on a \textbf{59,122-entry} curated XSS dataset: data curation, custom tokenizer training, multi-task training with checkpointing, evaluation, and an inference API with ONNX/TorchScript export. Co-developed an \textbf{XGBoost} payload ranker (35 features).
 \end{itemize}
 
 \section*{Selected Projects}
 
 \project{Shopify Support Agent}{Oct 2026 -- Present \textbar\ \textbf{Rust}, FastAPI, PostgreSQL, LLMs, Discord}
 \begin{itemize}
-\item Answers a store's support email: an LLM classifies it, deterministic code finds the order in Shopify and Stripe, and the drafted reply is sent only after a human approves it in Discord. Read-only \textbf{Rust} core (Tokio, sqlx, Serenity).
+\item Answers a store's support email: an LLM classifies it, a \textbf{Rust} core finds the order in Shopify and Stripe, and a human approves each drafted reply in Discord.
 \end{itemize}
 
 \project{genaudi: PDF/EPUB to Audiobook SaaS}{Jul -- Aug 2026 \textbar\ FastAPI, Kokoro TTS, React, Flutter \textbar\ \href{https://github.com/seamoonpandey/genaudio_book}{Code}}
 \begin{itemize}
-\item Detects chapters, offers a reader, and converts chapters to speech on a separate \textbf{Kokoro (ONNX)} worker over a crash-safe job queue; magic-link/Google auth, \textbf{Stripe} plans and transactional quotas.
+\item Converts chapters to speech on a \textbf{Kokoro (ONNX)} worker over a crash-safe queue, with \textbf{Stripe} plans and quotas.
 \end{itemize}
 
-\project{vibe.me: Offline-first Android Music Player}{Aug -- Sep 2026 \textbar\ \textbf{Kotlin}, Jetpack Compose, Media3 \textbar\ \href{https://github.com/seamoonpandey/vibe.me}{Code}}
+\project{HushFlow: Offline Voice Dictation}{Jan 2027 -- Present \textbar\ \textbf{Rust}, Kotlin, Swift, on-device speech}
 \begin{itemize}
-\item Ad-free, account-free player with service-based gapless playback (lockscreen, Bluetooth, Android Auto), filename cleanup, fuzzy search and a frame-accurate seek bar, in a 4 MB APK.
+\item In development: hold a key, speak, and cleaned-up text lands in any app. One Rust core for Mac, Windows, Android and iOS.
 \end{itemize}
 
-\project{Wish: 3D Room in the Browser}{Jan -- Aug 2026 \textbar\ \textbf{Three.js}, React Three Fiber}
+\project{Heramna: Transparent Parental Monitoring}{Dec 2026 \textbar\ \textbf{Rust}, Axum, Kotlin, Next.js, PostgreSQL}
 \begin{itemize}
-\item Decoratable 3D room with an in-browser scene editor; GPU quality tiers, shared materials and an asset pipeline that cut models from 68 MB to 10 MB keep it smooth on decade-old laptops.
+\item Shared Rust core on the phone (JNI, SQLite) rebuilds exact app sessions; an Axum server syncs limits and reports to a web dashboard.
+\end{itemize}
+
+\project{Fat Dogs of Nepal: live public dog registry}{Nov 2026 -- Present \textbar\ Astro, Hono, Cloudflare Workers, D1 \textbar\ \href{https://fatdogsnepal.me}{fatdogsnepal.me}}
+
+\section*{Games}
+
+\project{Khukuri Clash: 2D Jetpack Arena Shooter}{Dec 2026 -- Present \textbar\ \textbf{Unity 6, C\#}, FastAPI \textbar\ Google Play closed test}
+\begin{itemize}
+\item 32 Nepali warriors, a 24-mission story, bots and six-player hotspot matches. Building its online server: headless Unity at 60 steps a second with client prediction, lag compensation and 30-second reconnects.
+\end{itemize}
+
+\project{Paper Thief: Raja Rani Chor Police}{Dec 2026 \textbar\ \textbf{Godot 4, GDScript} \textbar\ Google Play closed test}
+\begin{itemize}
+\item The Nepali chit game for 4 to 10 players, on one shared phone or over local Wi-Fi with automatic room discovery and rejoining.
 \end{itemize}
 
 \section*{Experience}
@@ -107,8 +121,8 @@ AI and backend engineer working on machine learning pipelines, backend services,
 
 \project{Software Engineer, Shatkon Technologies}{Project contracts, Remote \textbar\ Apr 2023 -- May 2025}
 \begin{itemize}
-\item \textbf{JadiButi} (Apr 2023 -- Nov 2024): herbal-medicine e-commerce. Built the \textbf{Flutter (GetX)} app, \textbf{Next.js} web app and \textbf{Rails} API on PostgreSQL and Redis, with Nominatim.
-\item \textbf{Giftbahar} (Nov 2024 -- May 2025): gift-list app for sharing wish lists. Built the Flutter (GetX) app and the Rails API.
+\item \textbf{JadiButi} (Apr 2023 -- Nov 2024): herbal-medicine e-commerce. Built the \textbf{Flutter} app, \textbf{Next.js} site and \textbf{Rails} API.
+\item \textbf{Giftbahar} (Nov 2024 -- May 2025): gift-list app. Built the Flutter app and the Rails API.
 \end{itemize}
 
 
